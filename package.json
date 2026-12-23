@@ -1,0 +1,15 @@
+{
+  "name": "facebook-quiz-contest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated 30-day Facebook quiz contest using Vercel, Google Sheets and Meta Webhooks",
+  "main": "api/cron.js",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "vercel dev",
+    "check": "node -e \"const fs=require('fs'),cp=require('child_process'); for (const dir of ['api','src']) for (const f of fs.readdirSync(dir).filter(x=>x.endsWith('.js'))) cp.execFileSync(process.execPath,['--check',dir+'/'+f]);\""
+  },
+  "dependencies": { "googleapis": "^144.0.0" },
+  "devDependencies": { "vercel": "^39.0.0" }
+}
